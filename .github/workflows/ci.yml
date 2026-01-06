@@ -24,6 +24,21 @@ jobs:
       - name: Exécuter les tests
         run: python -m unittest test_app.py
 
+      - name: Analyse du code avec SonarCloud
+        uses: SonarSource/sonarcloud-github-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=VOTRE_ORG
+            -Dsonar.projectKey=VOTRE_PROJET
+            -Dsonar.sources=.
+
+      - name: Analyse des dépendances avec Snyk
+        uses: snyk/actions/python@main
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
   deploy:
     needs: test
     runs-on: ubuntu-latest
