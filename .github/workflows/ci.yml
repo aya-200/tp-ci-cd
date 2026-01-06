@@ -30,8 +30,8 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.organization=VOTRE_ORG
-            -Dsonar.projectKey=VOTRE_PROJET
+            -Dsonar.organization=aya-200
+            -Dsonar.projectKey=aya-200_tp-ci-cd
             -Dsonar.sources=.
 
       - name: Analyse des dépendances avec Snyk
